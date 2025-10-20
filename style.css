@@ -1,0 +1,297 @@
+/* Reset and Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    color: #fff;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.container {
+    max-width: 800px;
+    width: 100%;
+    margin: 0 auto;
+    text-align: center;
+}
+
+/* Header Styles */
+.heading {
+    text-align: center;
+    margin-bottom: 40px;
+    padding: 20px 0;
+}
+
+h1 {
+    font-size: 3.5rem;
+    font-weight: 800;
+    background: linear-gradient(45deg, #00b09b, #96c93d);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    letter-spacing: 2px;
+}
+
+/* User Input Section */
+.user {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 50px 0;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+#username {
+    padding: 16px 25px;
+    width: 320px;
+    border: none;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(10px);
+    color: white;
+    font-size: 1.1rem;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s ease;
+}
+
+#username:focus {
+    outline: none;
+    background: rgba(255, 255, 255, 0.12);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(0, 176, 155, 0.4);
+}
+
+#username::placeholder {
+    color: rgba(255, 255, 255, 0.5);
+}
+
+#fetchBtn {
+    padding: 16px 35px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(45deg, #00b09b, #96c93d);
+    color: white;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 8px 25px rgba(0, 176, 155, 0.3);
+    transition: all 0.3s ease;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+#fetchBtn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 35px rgba(0, 176, 155, 0.4);
+}
+
+#fetchBtn:active {
+    transform: translateY(0);
+}
+
+/* Circular Progress Section */
+.stats {
+    margin-top: 60px;
+}
+
+.progress {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 40px;
+    margin-bottom: 40px;
+}
+
+.progress-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Beautiful Pie Chart Circles - Using your original classes with common variable */
+.easy-progress, .medium-progress, .hard-progress {
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    font-weight: 700;
+    color: white;
+    position: relative;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    transition: all 0.3s ease;
+    border: 3px solid rgba(255, 255, 255, 0.1);
+}
+/* Add this to your existing CSS */
+#easy-level p, #medium-level p, #hard-level p {
+    margin: 0;
+    line-height: 1.3;
+    text-align: center;
+    white-space: pre-line;
+}
+.easy-progress:hover, .medium-progress:hover, .hard-progress:hover {
+    transform: scale(1.05);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+}
+
+/* Common --progress-degree variable for all circles */
+.easy-progress {
+    background: conic-gradient(#299f5d 0%, #299f5d var(--progress-degree, 0%), #1a2a24 0%);
+}
+
+.medium-progress {
+    background: conic-gradient(#f7971e 0%, #f7971e var(--progress-degree, 0%), #2a241a 0%);
+}
+
+.hard-progress {
+    background: conic-gradient(#ff416c 0%, #ff416c var(--progress-degree, 0%), #2a1a1f 0%);
+}
+
+.easy-progress::before, .medium-progress::before, .hard-progress::before {
+    content: '';
+    position: absolute;
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(5px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+#easy-level, #medium-level, #hard-level {
+    position: relative;
+    z-index: 2;
+    font-size: 1.1rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+/* Responsive Design - Horizontal on larger screens */
+@media (min-width: 768px) {
+    .progress {
+        flex-direction: row;
+        justify-content: space-around;
+        gap: 20px;
+    }
+}
+
+@media (max-width: 767px) {
+    body {
+        padding: 15px;
+    }
+    
+    h1 {
+        font-size: 2.5rem;
+    }
+    
+    .user {
+        flex-direction: column;
+    }
+    
+    #username {
+        width: 100%;
+    }
+    
+    .easy-progress, .medium-progress, .hard-progress {
+        width: 120px;
+        height: 120px;
+    }
+    
+    .easy-progress::before, .medium-progress::before, .hard-progress::before {
+        width: 90px;
+        height: 90px;
+    }
+    
+    #easy-level, #medium-level, #hard-level {
+        font-size: 1rem;
+    }
+}
+
+/* Loading Animation */
+.loading {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    border: 3px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    border-top-color: #96c93d;
+    animation: spin 1s ease-in-out infinite;
+    margin-left: 10px;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+/* Card Container Styles */
+.card-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    margin-top: 40px;
+    padding: 20px;
+}
+
+.card {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border-radius: 15px;
+    padding: 25px;
+    text-align: center;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s ease;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+    background: rgba(255, 255, 255, 0.15);
+}
+
+.card h3 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #96c93d;
+    margin-bottom: 15px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.card p {
+    font-size: 2rem;
+    font-weight: 700;
+    color: white;
+    margin: 0;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+/* Responsive Design for Cards */
+@media (max-width: 768px) {
+    .card-container {
+        grid-template-columns: 1fr;
+        gap: 15px;
+        padding: 10px;
+    }
+    
+    .card {
+        padding: 20px;
+    }
+    
+    .card h3 {
+        font-size: 1rem;
+    }
+    
+    .card p {
+        font-size: 1.7rem;
+    }
+}
